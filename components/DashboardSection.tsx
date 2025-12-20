@@ -37,7 +37,8 @@ const DashboardSection: React.FC<DashboardSectionProps> = ({ spools, logs }) => 
     return {
       inventoryGrams: totalInventory,
       usedGrams: totalUsed,
-      activeSpools: spools.filter(s => s.status === 'active').length,
+      // Updated to count only active spools that have less than 1000 grams remaining
+      activeSpools: spools.filter(s => s.status === 'active' && s.currentWeight < 1000).length,
       lowStockCount: lowStock
     };
   }, [spools, logs]);
@@ -85,7 +86,7 @@ const DashboardSection: React.FC<DashboardSectionProps> = ({ spools, logs }) => 
         {[
           { label: 'Inventory Total', value: `${(stats.inventoryGrams / 1000).toFixed(2)} kg`, sub: `${spools.length} Spools`, icon: '📦', color: 'bg-indigo-600' },
           { label: 'Total Used', value: `${(stats.usedGrams / 1000).toFixed(2)} kg`, sub: `${logs.length} Prints`, icon: '📈', color: 'bg-emerald-600' },
-          { label: 'Active Spools', value: stats.activeSpools, sub: 'Currently printing', icon: '🧵', color: 'bg-blue-600' },
+          { label: 'Active Spools', value: stats.activeSpools, sub: 'Started spools (<1kg)', icon: '🧵', color: 'bg-blue-600' },
           { label: 'Low Stock', value: stats.lowStockCount, sub: '< 200g remaining', icon: '⚠️', color: 'bg-amber-600' },
         ].map((stat, idx) => (
           <div key={idx} className="bg-slate-900 border border-slate-800 p-6 rounded-2xl shadow-sm">
