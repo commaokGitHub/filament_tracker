@@ -13,12 +13,8 @@ interface DashboardSectionProps {
 
 const DashboardSection: React.FC<DashboardSectionProps> = ({ spools, logs }) => {
   const [showInstallTip, setShowInstallTip] = useState(false);
-  const [isFramed, setIsFramed] = useState(false);
 
   useEffect(() => {
-    // Check if we are inside an iframe (AI Studio frame)
-    setIsFramed(window.self !== window.top);
-
     // Check if running in standalone mode (installed)
     const isStandalone = window.matchMedia('(display-mode: standalone)').matches || (window.navigator as any).standalone === true;
     const hasDismissed = localStorage.getItem('hide_install_tip') === 'true';
@@ -63,40 +59,17 @@ const DashboardSection: React.FC<DashboardSectionProps> = ({ spools, logs }) => 
         <p className="text-slate-400 mt-1">Overview of your workshop inventory and usage.</p>
       </header>
 
-      {/* Installation Helper Card */}
-      {isFramed && (
-        <div className="bg-amber-500/10 border border-amber-500/30 p-5 rounded-2xl">
-          <div className="flex items-center gap-3 mb-2">
-            <div className="p-2 bg-amber-500 rounded-lg text-slate-900">
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-            </div>
-            <h4 className="font-bold text-amber-500 text-sm">Deployment Note</h4>
-          </div>
-          <p className="text-xs text-slate-300 leading-relaxed">
-            You are currently viewing this app inside the <strong>AI Studio Preview</strong>. 
-            To install it on your phone home screen:
-          </p>
-          <ol className="text-xs text-slate-400 mt-2 list-decimal list-inside space-y-1">
-            <li>Click the <span className="text-white font-mono">"Open in new tab"</span> icon in the top-right of this window.</li>
-            <li>In the new tab, use your browser menu to <span className="text-white">"Add to Home Screen"</span>.</li>
-            <li>This ensures the shortcut points to your app, not the editor.</li>
-          </ol>
-        </div>
-      )}
-
-      {!isFramed && showInstallTip && (
-        <div className="bg-indigo-600/20 border border-indigo-500/30 p-4 rounded-2xl flex items-start gap-4">
+      {showInstallTip && (
+        <div className="bg-indigo-600/20 border border-indigo-500/30 p-4 rounded-2xl flex items-start gap-4 shadow-xl">
           <div className="p-2 bg-indigo-600 rounded-lg text-white">
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
             </svg>
           </div>
           <div className="flex-1">
-            <h4 className="text-sm font-bold text-white">Ready to Install</h4>
+            <h4 className="text-sm font-bold text-white">Install FilamentFlow</h4>
             <p className="text-xs text-indigo-200 mt-1 leading-relaxed">
-              Tap your browser menu and select <strong>"Add to Home Screen"</strong> to use FilamentFlow as a standalone app.
+              Tap your browser menu and select <strong>"Add to Home Screen"</strong> to use this as a full-screen app.
             </p>
           </div>
           <button onClick={dismissTip} className="text-indigo-400 hover:text-white">

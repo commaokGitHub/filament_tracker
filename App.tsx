@@ -26,6 +26,11 @@ const App: React.FC = () => {
     localStorage.setItem('filament_logs', JSON.stringify(logs));
   }, [logs]);
 
+  // Add class to body to signal app is ready
+  useEffect(() => {
+    document.body.classList.add('app-loaded');
+  }, []);
+
   const addSpool = (spool: Spool) => {
     setSpools([...spools, spool]);
   };
@@ -53,7 +58,7 @@ const App: React.FC = () => {
   };
 
   return (
-    <div className="flex flex-col md:flex-row h-screen bg-slate-950 text-slate-200 overflow-hidden">
+    <div className="flex flex-col md:flex-row h-screen min-h-[100dvh] bg-slate-950 text-slate-200 overflow-hidden">
       <Sidebar currentView={view} setView={setView} />
       
       <main className="flex-1 overflow-y-auto p-4 md:p-8 pb-32 md:pb-8">

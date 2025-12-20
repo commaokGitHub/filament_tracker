@@ -21,27 +21,53 @@
             background-color: #0f172a;
             color: #f8fafc;
             -webkit-tap-highlight-color: transparent;
-        }
-        /* Prevent scroll bounce on iOS while still allowing overflow */
-        html, body {
-            height: 100%;
+            margin: 0;
+            padding: 0;
+            height: 100dvh;
+            width: 100vw;
             overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
         #root {
             height: 100%;
+            width: 100%;
         }
-        ::-webkit-scrollbar {
-            width: 8px;
+        #loading-indicator {
+            text-align: center;
+            color: #6366f1;
+            font-weight: 600;
         }
-        ::-webkit-scrollbar-track {
-            background: #1e293b;
+        #error-display {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            background: rgba(127, 29, 29, 0.95);
+            border: 2px solid #ef4444;
+            color: white;
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 12px;
+            z-index: 10000;
+            display: none;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+            font-family: monospace;
+            max-height: 50vh;
+            overflow-y: auto;
         }
-        ::-webkit-scrollbar-thumb {
-            background: #334155;
-            border-radius: 4px;
+        .spinner {
+            border: 3px solid rgba(99, 102, 241, 0.1);
+            border-left-color: #6366f1;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
         }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #475569;
+        @keyframes spin {
+            to { transform: rotate(360deg); }
         }
     </style>
 <script type="importmap">
@@ -54,8 +80,32 @@
   }
 }
 </script>
+<script>
+    window.onerror = function(msg, url, line, col, error) {
+        const display = document.getElementById('error-display');
+        if (display) {
+            display.style.display = 'block';
+            display.innerHTML = `
+                <div style="font-weight: bold; margin-bottom: 5px; color: #fca5a5;">Critical Error Caught</div>
+                <div>${msg}</div>
+                <div style="margin-top: 5px; opacity: 0.7;">At: ${url}:${line}:${col}</div>
+                <div style="margin-top: 10px; font-size: 10px; opacity: 0.6;">Tip: If you see "Unexpected token '<'", your browser is trying to read raw React files without a build step.</div>
+            `;
+        }
+        return false;
+    };
+</script>
 </head>
 <body>
-    <div id="root"></div>
+    <div id="root">
+        <div id="loading-indicator">
+            <div class="spinner"></div>
+            <p>Initializing FilamentFlow...</p>
+        </div>
+    </div>
+    <div id="error-display"></div>
+    
+    <!-- Main App Entry Point -->
+    <script type="module" src="./index.tsx"></script>
 </body>
 </html>
